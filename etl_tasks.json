@@ -1,0 +1,71 @@
+[
+  {
+    "taskName": "Sample_User_Migration",
+    "task": {
+      "taskId": 1001,
+      "description": "Migrate user data from legacy DB to new Java platform",
+      "taskType": "2",
+      "appId": "USER_MGT",
+      "version": 1
+    },
+    "taskDetail": {
+      "detail": {
+        "snap_map": {
+          "node_start": {
+            "instance_id": "node_start",
+            "type": "start",
+            "property_map": { "info": { "label": "Start" } }
+          },
+          "node_query": {
+            "instance_id": "node_query",
+            "type": "sqlQuery",
+            "property_map": {
+              "info": { "label": "Query Legacy Users" },
+              "compute": {
+                "sql": "SELECT id, name, email FROM legacy_users WHERE active = 1",
+                "datasourceName": "LEGACY_DB"
+              }
+            }
+          },
+          "node_judge": {
+            "instance_id": "node_judge",
+            "type": "sqlJudgement",
+            "property_map": {
+              "info": { "label": "Check Data" },
+              "compute": { "sql": "SELECT count(*) FROM legacy_users" }
+            }
+          },
+          "node_write": {
+            "instance_id": "node_write",
+            "type": "sqlExecute",
+            "property_map": {
+              "info": { "label": "Write to New DB" },
+              "output": {
+                "targetTable": "users_new",
+                "writeMode": "INSERT",
+                "preSql": "TRUNCATE TABLE users_new"
+              },
+              "compute": {
+                "sql": "INSERT INTO users_new (id, name, email) VALUES (?, ?, ?)",
+                "datasourceName": "NEW_JAVA_DB"
+              }
+            }
+          },
+          "node_end": {
+            "instance_id": "node_end",
+            "type": "end",
+            "property_map": { "info": { "label": "End" } }
+          }
+        },
+        "link_map": {
+          "link1": { "src_id": "node_start", "dst_id": "node_judge" },
+          "link2": { "src_id": "node_judge", "dst_id": "node_query", "condition": "yes" },
+          "link3": { "src_id": "node_query", "dst_id": "node_write" },
+          "link4": { "src_id": "node_write", "dst_id": "node_end" }
+        }
+      },
+      "dataSources": "LEGACY_DB,NEW_JAVA_DB",
+      "taskId": 1001
+    }
+  }
+]

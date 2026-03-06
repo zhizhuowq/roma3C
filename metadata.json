@@ -1,0 +1,5 @@
+{
+  "name": "ETL Java Migration Assistant",
+  "description": "An AI-powered tool to analyze ETL task lists and assist in migrating them to Java platforms by understanding task structures and logic flows.",
+  "requestFramePermissions": []
+}

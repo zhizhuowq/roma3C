@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-mac-bg: #f6f6f6;
+  --color-mac-sidebar: rgba(237, 237, 237, 0.8);
+  --color-mac-border: rgba(0, 0, 0, 0.1);
+  --color-mac-active: #007aff;
+  --color-mac-text: #1d1d1f;
+  --color-mac-text-secondary: #86868b;
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--color-mac-bg);
+    color: var(--color-mac-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.mac-glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.mac-sidebar {
+  background-color: var(--color-mac-sidebar);
+  border-right: 1px solid var(--color-mac-border);
+}
+
+.mac-card {
+  background-color: white;
+  border: 1px solid var(--color-mac-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.mac-button-primary {
+  background-color: var(--color-mac-active);
+  color: white;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.mac-button-primary:hover {
+  filter: brightness(1.1);
+}
+
+.mac-button-secondary {
+  background-color: white;
+  border: 1px solid var(--color-mac-border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.mac-button-secondary:hover {
+  background-color: #f5f5f7;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+  }
+
+  /* Markdown Table Styles */
+  .prose table {
+    @apply w-full border-collapse my-4 text-xs;
+  }
+  .prose th {
+    @apply bg-black/5 border border-black/10 px-3 py-2 text-left font-bold;
+  }
+  .prose td {
+    @apply border border-black/10 px-3 py-2;
+  }
+  .prose tr:nth-child(even) {
+    @apply bg-black/[0.02];
+  }
+}
