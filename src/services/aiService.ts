@@ -14,10 +14,13 @@ const safeJsonStringify = (obj: any) => {
   }, 2);
 };
 
+import { getApiBaseUrl } from './apiConfig';
+
 // Client-side helper to call the backend AI proxy
 export async function* runAIStream(messages: Message[]) {
   try {
-    const response = await fetch('/api/ai/chat', {
+    const apiBase = getApiBaseUrl();
+    const response = await fetch(`${apiBase}/api/ai/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messages })

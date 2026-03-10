@@ -11,9 +11,13 @@ import { NodeDetail } from "./components/NodeDetail";
 import { MermaidFlow } from "./components/MermaidFlow";
 import { ChatBox } from "./components/ChatBox";
 
+import { getApiBaseUrl } from "./services/apiConfig";
+
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+const apiBase = getApiBaseUrl();
 
 interface TaskSummary {
   taskName: string;
@@ -78,7 +82,7 @@ export default function App() {
 
   const fetchTasks = async (query = "") => {
     try {
-      const res = await fetch(`/api/search?query=${encodeURIComponent(query)}&type=task&isRegex=${isRegex}`);
+      const res = await fetch(`${apiBase}/api/search?query=${encodeURIComponent(query)}&type=task&isRegex=${isRegex}`);
       const data = await res.json();
       setTasks(data);
     } catch (e) {
@@ -92,7 +96,7 @@ export default function App() {
       return;
     }
     try {
-      const res = await fetch(`/api/search?query=${encodeURIComponent(query)}&type=node&isRegex=${isRegex}`);
+      const res = await fetch(`${apiBase}/api/search?query=${encodeURIComponent(query)}&type=node&isRegex=${isRegex}`);
       const data = await res.json();
       setNodeResults(data);
     } catch (e) {
@@ -115,12 +119,12 @@ export default function App() {
     setTaskMessages([]);
     setSelectedNode(null);
     try {
-      const res = await fetch(`/api/tasks/${name}`);
+      const res = await fetch(`${apiBase}/api/tasks/${name}`);
       const data = await res.json();
       setSelectedTask(data);
       
       // Fetch persisted analysis
-      const analysisRes = await fetch(`/api/analysis?taskId=${data.task?.taskId || data.taskId}`);
+      const analysisRes = await fetch(`${apiBase}/api/analysis?taskId=${data.task?.taskId || data.taskId}`);
       const analysisData = await analysisRes.json();
       if (analysisData.messages?.length > 0) {
         setTaskMessages(analysisData.messages);
@@ -140,7 +144,7 @@ export default function App() {
     
     try {
       // Fetch persisted analysis
-      const analysisRes = await fetch(`/api/analysis?taskId=${result.taskId}&nodeId=${result.node.instance_id}`);
+      const analysisRes = await fetch(`${apiBase}/api/analysis?taskId=${result.taskId}&nodeId=${result.node.instance_id}`);
       const analysisData = await analysisRes.json();
       if (analysisData.messages?.length > 0) {
         setNodeMessages(analysisData.messages);
@@ -158,7 +162,7 @@ export default function App() {
         content: String(m.content || "")
       }));
 
-      await fetch('/api/analysis', {
+      await fetch(`${apiBase}/api/analysis`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ taskId, nodeId, messages: cleanMessages })
@@ -317,7 +321,7 @@ export default function App() {
 
     try {
       const fileData = await Promise.all(filePromises);
-      const res = await fetch('/api/upload', {
+      const res = await fetch(`${apiBase}/api/upload`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ files: fileData, mode: uploadMode })
